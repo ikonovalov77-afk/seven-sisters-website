@@ -119,3 +119,5 @@ dialog[open]{animation-duration:.75s}
 .place::before{z-index:1}
 .place>*{position:relative;z-index:2}
 .place-photo{z-index:0}
+
+.flip-photo{height:68%;inset:0 0 auto;object-fit:cover}
