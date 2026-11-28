@@ -121,3 +121,5 @@ dialog[open]{animation-duration:.75s}
 .place-photo{z-index:0}
 
 .flip-photo{height:68%;inset:0 0 auto;object-fit:cover}
+
+.flip-photo{height:230px!important;min-height:230px;max-height:230px;aspect-ratio:auto!important;object-fit:cover}
