@@ -63,3 +63,22 @@ dialog.sister-dialog{max-width:none;max-height:none;width:100vw;height:100dvh;bo
  .reveal,.motion-item{opacity:1!important;transform:none!important;translate:none!important;scale:1!important}
  .card:hover,.place:hover,.flip-card:not(.flipped):hover .flip-inner{transform:none!important}
 }
+
+/* Живые световые блики и глубина при наведении */
+.card,.flip-card,.place{transform-style:preserve-3d;will-change:transform,rotate}
+.card{position:relative;overflow:hidden}
+.card::before,.flip-front::before,.place::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--shine-x,50%) var(--shine-y,50%),#ffffff58,transparent 44%);transition:opacity .4s ease}
+.card>*{position:relative;z-index:1}
+.flip-front>*{position:relative;z-index:1}
+.place{position:relative;overflow:hidden}
+.place>*{position:relative;z-index:1}
+.card.pointer-glow::before,.flip-card.pointer-glow .flip-front::before,.place.pointer-glow::before{opacity:1}
+.card,.place{perspective:900px}
+.hero>img{object-position:calc(50% + var(--hero-x,0px)) calc(52% + var(--hero-y,0px))}
+.hero-copy,.hero-note{transition:translate .5s cubic-bezier(.2,.7,.2,1)}
+.intro-stamp{box-shadow:0 12px 34px #315a4a1c}
+.heading-deco{animation:star-breathe 4s ease-in-out infinite}
+@keyframes star-breathe{0%,100%{transform:rotate(-8deg) scale(.94);opacity:.72}50%{transform:rotate(8deg) scale(1.08);opacity:1}}
+@keyframes sparkle{0%,100%{opacity:.35;scale:.75;rotate:0deg}50%{opacity:1;scale:1.2;rotate:45deg}}
+.logo-star{animation:sparkle 4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.heading-deco,.logo-star{animation:none!important}.card,.flip-card,.place{will-change:auto}}

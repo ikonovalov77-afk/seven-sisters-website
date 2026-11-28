@@ -39,3 +39,40 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
  function observeDetails(root=document){root.querySelectorAll('header, .hero-copy > *, .hero-note, .hero-label, .intro-stamp, .intro-caption, .facts > div, .flip-card, .place, .place-controls, .author-note, .book-banner > *, footer > *').forEach((el,i)=>{if(el.dataset.motionReady)return;el.dataset.motionReady='1';el.style.setProperty('--motion-delay',`${Math.min(i%4,3)*65}ms`);el.classList.add('motion-item');motionObserver.observe(el)})}
  observeDetails();new MutationObserver(()=>observeDetails()).observe(document.querySelector('main'),{childList:true,subtree:true});
 }
+
+// Parallax and pointer tilt for a more tactile, lively browsing experience.
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+ const hero=document.querySelector('.hero');
+ hero?.addEventListener('pointermove',e=>{
+  const box=hero.getBoundingClientRect();
+  const x=(e.clientX-box.left)/box.width-.5;
+  const y=(e.clientY-box.top)/box.height-.5;
+  hero.style.setProperty('--hero-x',`${x*14}px`);
+  hero.style.setProperty('--hero-y',`${y*10}px`);
+  const copy=hero.querySelector('.hero-copy');
+  if(copy)copy.style.translate=`${-x*8}px ${-y*6}px`;
+  const note=hero.querySelector('.hero-note');
+  if(note)note.style.translate=`${x*10}px ${y*7}px`;
+ });
+ hero?.addEventListener('pointerleave',()=>{
+  hero.style.setProperty('--hero-x','0px');hero.style.setProperty('--hero-y','0px');
+  const copy=hero.querySelector('.hero-copy');if(copy)copy.style.translate='0 0';
+  const note=hero.querySelector('.hero-note');if(note)note.style.translate='0 0';
+ });
+ document.addEventListener('pointermove',e=>{
+  const card=e.target.closest('.flip-card,.place,.card');if(!card)return;
+  const box=card.getBoundingClientRect();
+  const x=(e.clientX-box.left)/box.width-.5;
+  const y=(e.clientY-box.top)/box.height-.5;
+  const tiltX=Math.max(-5,Math.min(5,x*10));
+  const tiltY=Math.max(-5,Math.min(5,-y*10));
+  card.style.rotate=`${tiltY} ${tiltX} 0 ${Math.hypot(tiltX,tiltY)}deg`;
+  card.style.setProperty('--shine-x',`${(x+.5)*100}%`);
+  card.style.setProperty('--shine-y',`${(y+.5)*100}%`);
+  card.classList.add('pointer-glow');
+ },{passive:true});
+ document.addEventListener('pointerout',e=>{
+  const card=e.target.closest?.('.flip-card,.place,.card');
+  if(card&&!card.contains(e.relatedTarget)){card.style.rotate='';card.classList.remove('pointer-glow')}
+ },{passive:true});
+}
