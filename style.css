@@ -82,3 +82,23 @@ dialog.sister-dialog{max-width:none;max-height:none;width:100vw;height:100dvh;bo
 @keyframes sparkle{0%,100%{opacity:.35;scale:.75;rotate:0deg}50%{opacity:1;scale:1.2;rotate:45deg}}
 .logo-star{animation:sparkle 4s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.heading-deco,.logo-star{animation:none!important}.card,.flip-card,.place{will-change:auto}}
+
+/* Длинный темп: анимации остаются на экране, чтобы их успевали заметить */
+.hero>img{animation-duration:38s}
+.intro-stamp{animation-duration:9s}
+.heading-deco{animation-duration:8s}
+.logo-star{animation-duration:7s}
+.quote blockquote{animation-duration:10s}
+.reveal{transition-duration:1.5s;transition-delay:var(--motion-delay,0ms)}
+.motion-item{transition-duration:1.4s;transition-delay:var(--motion-delay,0ms)}
+.flip-inner{transition-duration:1.45s}
+.carousel-place{animation-duration:1s}
+dialog[open]{animation-duration:.75s}
+.card,.place,.button,.nav-cta,.filters button,.place-controls button,.return-sisters{transition-duration:.75s}
+.card::before,.flip-front::before,.place::before{transition-duration:.9s}
+.hero-copy,.hero-note{transition-duration:.9s}
+.intro-art .intro-main,.intro-stamp,.facts>div{transition-duration:.8s}
+@media(prefers-reduced-motion:reduce){
+ .hero>img,.intro-stamp,.heading-deco,.logo-star,.quote blockquote{animation:none!important}
+ .reveal,.motion-item{transition-duration:.01ms!important;transition-delay:0ms!important}
+}
