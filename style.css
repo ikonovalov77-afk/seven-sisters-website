@@ -123,3 +123,10 @@ dialog[open]{animation-duration:.75s}
 .flip-photo{height:68%;inset:0 0 auto;object-fit:cover}
 
 .flip-photo{height:230px!important;min-height:230px;max-height:230px;aspect-ratio:auto!important;object-fit:cover}
+
+/* Card faces share one grid cell and size to the taller side, so no caption or profile text is clipped. */
+.flip-card{height:auto;min-height:340px}
+.flip-inner{display:grid;grid-template-columns:minmax(0,1fr)}
+.flip-front,.flip-back{position:relative;inset:auto;grid-area:1/1;min-width:0}
+.flip-back{overflow:visible}
+@media(max-width:480px){.flip-card{min-height:390px}}
